@@ -1,0 +1,19 @@
+/* Settings + the stage note shared by the "not built yet" screens */
+
+.fw-soon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--fw-meta);
+  color: var(--fw-txt-72);
+}
+
+.fw-soon-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fw-soon-back {
+  margin-top: 22px;
+}

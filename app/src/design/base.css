@@ -1,0 +1,268 @@
+/* ============================================================
+   FREE WAY — base: reset, page surface, type defaults
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fw-bg-0);
+}
+
+body {
+  margin: 0;
+  font-family: var(--fw-font);
+  font-size: var(--fw-body);
+  font-weight: var(--fw-w-400);
+  line-height: 1.6;
+  color: var(--fw-txt);
+  background-color: var(--fw-bg-0);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fw-txt-34);
+}
+
+a {
+  color: var(--fw-gold);
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--fw-gold-22);
+  color: var(--fw-txt);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fw-gold);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* numbers never jump */
+.fw-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* the app frame */
+.fw-app {
+  position: relative;
+  min-height: 100%;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--fw-shelf-h) + env(safe-area-inset-bottom, 0px) + 84px);
+  background:
+    radial-gradient(120% 60% at 88% -10%, rgba(240, 190, 114, 0.07), transparent 62%),
+    radial-gradient(90% 50% at 10% 108%, rgba(240, 190, 114, 0.04), transparent 60%),
+    var(--fw-bg-0);
+}
+
+[data-theme='light'] .fw-app {
+  background:
+    radial-gradient(120% 60% at 88% -10%, rgba(168, 116, 31, 0.08), transparent 62%),
+    var(--fw-bg-0);
+}
+
+.fw-screen {
+  padding: 0 var(--fw-gutter);
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+/* header of a screen */
+.fw-head {
+  padding: calc(env(safe-area-inset-top, 0px) + 26px) 0 18px;
+}
+
+.fw-eyebrow {
+  font-size: var(--fw-micro);
+  font-weight: var(--fw-w-600);
+  letter-spacing: 0.06em;
+  color: var(--fw-txt-34);
+  text-transform: uppercase;
+}
+
+.fw-display {
+  font-size: var(--fw-display);
+  font-weight: var(--fw-w-700);
+  letter-spacing: var(--fw-tr-display);
+  line-height: 1.15;
+}
+
+.fw-title {
+  font-size: var(--fw-title);
+  font-weight: var(--fw-w-600);
+  letter-spacing: var(--fw-tr-title);
+  line-height: 1.3;
+}
+
+.fw-lead {
+  font-size: var(--fw-lead);
+  font-weight: var(--fw-w-600);
+  letter-spacing: var(--fw-tr-lead);
+}
+
+.fw-meta {
+  font-size: var(--fw-meta);
+  color: var(--fw-txt-52);
+}
+
+.fw-micro {
+  font-size: var(--fw-micro);
+  color: var(--fw-txt-34);
+}
+
+.fw-muted {
+  color: var(--fw-txt-52);
+}
+
+.fw-gold {
+  color: var(--fw-gold);
+}
+
+.fw-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fw-s3);
+}
+
+.fw-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.fw-gap-2 {
+  gap: var(--fw-s2);
+}
+.fw-gap-3 {
+  gap: var(--fw-s3);
+}
+.fw-gap-4 {
+  gap: var(--fw-s4);
+}
+.fw-gap-5 {
+  gap: var(--fw-s5);
+}
+
+.fw-section {
+  margin-top: var(--fw-s5);
+}
+
+.fw-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--fw-s3);
+}
+
+.fw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* entrance: 240ms, 24ms stagger, 2px rise */
+@keyframes fw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fw-in {
+  animation: fw-rise var(--fw-d-3) var(--fw-ease) both;
+  animation-delay: calc(var(--i, 0) * 24ms);
+}
+
+@keyframes fw-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .fw-in {
+    animation: none;
+  }
+}

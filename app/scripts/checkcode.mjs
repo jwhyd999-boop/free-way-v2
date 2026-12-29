@@ -1,0 +1,12 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch()
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'ar-EG', isMobile: true, hasTouch: true })
+const p = await ctx.newPage()
+await p.goto('https://jwhyd999-boop.github.io/free-way-v2/', { waitUntil: 'networkidle' })
+await p.fill('input[aria-label="كود الدخول"]', 'FW-MINA-2026')
+await p.getByRole('button', { name: 'ادخل بالكود' }).click()
+await p.waitForTimeout(500)
+const profileStep = await p.locator('#p-name').count()
+const err = await p.locator('.fw-onb__error').count()
+console.log(JSON.stringify({ accepted: profileStep === 1, errorShown: err === 1, url: p.url() }))
+await b.close()

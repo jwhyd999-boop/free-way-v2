@@ -1,0 +1,136 @@
+/* Calendar */
+
+.fw-cal {
+  background: var(--fw-bg-2);
+  border: 1px solid var(--fw-stroke);
+  border-radius: var(--fw-r-card);
+  box-shadow: var(--fw-highlight);
+  padding: 12px 10px 10px;
+}
+
+.fw-cal__dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 9.5px;
+  color: var(--fw-txt-34);
+  font-weight: var(--fw-w-600);
+  padding-bottom: 6px;
+}
+
+.fw-cal__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.fw-cal__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  font-size: var(--fw-meta);
+  color: var(--fw-txt-72);
+  transition: background-color var(--fw-d-2) var(--fw-ease), color var(--fw-d-2) var(--fw-ease);
+}
+
+.fw-cal__day.is-out {
+  color: var(--fw-txt-34);
+  opacity: 0.5;
+}
+
+.fw-cal__day.is-today {
+  color: var(--fw-gold);
+  font-weight: var(--fw-w-700);
+}
+
+.fw-cal__day.is-sel {
+  background: var(--fw-gold-12);
+  border: 1px solid var(--fw-gold-22);
+  color: var(--fw-gold);
+}
+
+.fw-cal__dots {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+}
+
+.fw-cal__dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--fw-gold-38);
+}
+
+.fw-cal__day.is-sel .fw-cal__dots i {
+  background: var(--fw-gold);
+}
+
+.fw-iconbtn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--fw-fill-1);
+  border: 1px solid var(--fw-stroke-soft);
+  color: var(--fw-txt-72);
+}
+
+.fw-iconbtn:active {
+  background: var(--fw-fill-2);
+}
+
+.fw-day-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--fw-stroke-soft);
+  font-size: var(--fw-body);
+}
+
+.fw-day-item:last-child {
+  border-bottom: 0;
+}
+
+.fw-day-item__time {
+  width: 58px;
+  flex: none;
+  font-size: var(--fw-micro);
+  color: var(--fw-txt-34);
+}
+
+.fw-day-item__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--fw-w-600);
+}
+
+.fw-day-item__title.is-done {
+  text-decoration: line-through;
+  color: var(--fw-txt-34);
+}
+
+.fw-day-item__kind {
+  font-size: 9.5px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--fw-fill-1);
+  color: var(--fw-txt-34);
+  border: 1px solid var(--fw-stroke-soft);
+}
+
+.fw-day-item__kind.is-event {
+  background: var(--fw-gold-6);
+  border-color: var(--fw-gold-22);
+  color: var(--fw-gold);
+}

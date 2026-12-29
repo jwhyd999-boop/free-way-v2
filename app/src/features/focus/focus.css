@@ -1,0 +1,34 @@
+/* Focus */
+
+.fw-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 22px;
+}
+
+.fw-focus__mode {
+  font-size: var(--fw-micro);
+  font-weight: var(--fw-w-600);
+  color: var(--fw-gold);
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+
+.fw-focus__time {
+  font-size: 42px;
+  font-weight: var(--fw-w-700);
+  letter-spacing: -1.6px;
+  line-height: 1;
+}
+
+.fw-focus__actions {
+  display: flex;
+  gap: var(--fw-s2);
+  margin-top: 22px;
+  width: 100%;
+}
+
+.fw-focus__actions .fw-btn--primary {
+  flex: 1;
+}

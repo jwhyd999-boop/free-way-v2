@@ -1,0 +1,153 @@
+/* Tasks */
+
+.fw-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0 14px;
+  height: 46px;
+  border-radius: var(--fw-r-chip);
+  background: var(--fw-fill-1);
+  border: 1px solid var(--fw-stroke-soft);
+  color: var(--fw-txt-34);
+}
+
+.fw-search__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: var(--fw-body);
+  color: var(--fw-txt);
+}
+
+/* a task row */
+.fw-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--fw-bg-2);
+  border: 1px solid var(--fw-stroke);
+  border-radius: var(--fw-r-card);
+  box-shadow: var(--fw-highlight);
+  transition: opacity var(--fw-d-2) var(--fw-ease);
+}
+
+.fw-task.is-done {
+  opacity: 0.55;
+}
+
+.fw-task__main {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+
+.fw-task__title {
+  font-size: var(--fw-body);
+  font-weight: var(--fw-w-600);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fw-task.is-done .fw-task__title {
+  text-decoration: line-through;
+  text-decoration-color: var(--fw-txt-34);
+  color: var(--fw-txt-52);
+}
+
+.fw-task__meta {
+  display: flex;
+  gap: 4px;
+  font-size: var(--fw-micro);
+  color: var(--fw-txt-34);
+  margin-top: 3px;
+}
+
+.fw-prio {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  flex: none;
+  background: var(--fw-txt-34);
+}
+
+.fw-prio--critical {
+  background: var(--fw-red);
+  box-shadow: 0 0 10px var(--fw-red);
+}
+.fw-prio--high {
+  background: var(--fw-gold);
+  box-shadow: 0 0 10px var(--fw-gold-22);
+}
+.fw-prio--medium {
+  background: var(--fw-blue);
+}
+.fw-prio--low {
+  background: var(--fw-txt-34);
+}
+
+.fw-task__later {
+  flex: none;
+  width: 34px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--fw-fill-1);
+  border: 1px solid var(--fw-stroke-soft);
+  color: var(--fw-txt-52);
+  font-size: var(--fw-micro);
+  font-weight: var(--fw-w-600);
+  direction: ltr;
+}
+
+.fw-task__done-text {
+  text-decoration: line-through;
+  color: var(--fw-txt-34);
+}
+
+/* editor bits */
+.fw-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--fw-s3);
+}
+
+.fw-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fw-subs__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fw-body);
+}
+
+.fw-check--sm {
+  width: 20px;
+  height: 20px;
+}
+
+.fw-inline-add {
+  display: flex;
+  gap: 8px;
+}
+
+.fw-inline-add .fw-field {
+  flex: 1;
+  min-height: 46px;
+  padding-block: 10px;
+}
+
+.fw-inline-add .fw-btn {
+  min-height: 46px;
+  width: 46px;
+  padding: 0;
+}

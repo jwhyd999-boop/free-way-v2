@@ -1,0 +1,159 @@
+/* ============================================================
+   FREE WAY — design tokens
+   The only vocabulary for colour, type, space, radius, depth, motion.
+   No component may write a raw colour, radius, shadow or duration.
+   ============================================================ */
+
+:root {
+  /* ---- surface (dark, the default) ---- */
+  --fw-bg-0: #06070a;
+  --fw-bg-1: #08090c;
+  --fw-bg-2: #0a0c10;
+  --fw-bg-3: #101319;
+
+  /* ---- text ---- */
+  --fw-txt: #f6f3ee;
+  --fw-txt-72: rgba(246, 243, 238, 0.72);
+  --fw-txt-52: rgba(246, 243, 238, 0.52);
+  --fw-txt-34: rgba(246, 243, 238, 0.34);
+
+  /* ---- accent: one champagne gold ---- */
+  --fw-gold: #f0be72;
+  --fw-gold-2: #e0a44b;
+  --fw-gold-3: #c5862f;
+  --fw-gold-4: #ffdca4;
+  --fw-ink-on-gold: #26190a;
+  --fw-gold-6: rgba(240, 190, 114, 0.06);
+  --fw-gold-12: rgba(240, 190, 114, 0.12);
+  --fw-gold-22: rgba(240, 190, 114, 0.22);
+  --fw-gold-38: rgba(240, 190, 114, 0.38);
+
+  /* ---- signal ---- */
+  --fw-green: #57dda6;
+  --fw-red: #ff8574;
+  --fw-blue: #7aa7ff;
+  --fw-green-soft: rgba(87, 221, 166, 0.14);
+  --fw-red-soft: rgba(255, 133, 116, 0.14);
+  --fw-blue-soft: rgba(122, 167, 255, 0.14);
+
+  /* ---- lines and fills ---- */
+  --fw-stroke: rgba(255, 255, 255, 0.075);
+  --fw-stroke-soft: rgba(255, 255, 255, 0.05);
+  --fw-stroke-strong: rgba(255, 255, 255, 0.14);
+  --fw-fill-1: rgba(255, 255, 255, 0.045);
+  --fw-fill-2: rgba(255, 255, 255, 0.075);
+  --fw-fill-3: rgba(255, 255, 255, 0.12);
+
+  /* ---- type ---- */
+  --fw-font: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fw-display: 34px;
+  --fw-title: 22px;
+  --fw-lead: 17px;
+  --fw-body: 15px;
+  --fw-meta: 13px;
+  --fw-micro: 11.5px;
+  --fw-tiny: 10px;
+
+  --fw-w-700: 700;
+  --fw-w-600: 600;
+  --fw-w-400: 400;
+
+  --fw-tr-display: -1.1px;
+  --fw-tr-title: -0.5px;
+  --fw-tr-lead: -0.3px;
+
+  /* ---- space: 4 / 8 / 12 / 16 / 24 / 32 / 48 ---- */
+  --fw-s1: 4px;
+  --fw-s2: 8px;
+  --fw-s3: 12px;
+  --fw-s4: 16px;
+  --fw-s5: 24px;
+  --fw-s6: 32px;
+  --fw-s7: 48px;
+
+  --fw-gutter: 16px;
+  --fw-card-pad: 20px;
+
+  /* ---- corners: direction lives here (RTL: the fold sits bottom-left,
+     on the side the content flows away from) ---- */
+  --fw-r-card: 24px 24px 24px 6px;
+  --fw-r-card-flip: 6px 24px 24px 24px;
+  --fw-r-stat: 16px 16px 16px 6px;
+  --fw-r-stat-flip: 6px 16px 16px 16px;
+  --fw-r-sheet: 28px 28px 0 0;
+  --fw-r-btn: 14px;
+  --fw-r-chip: 99px;
+  --fw-r-field: 16px;
+
+  /* ---- depth: three levels, no more ---- */
+  --fw-shadow-card: 0 26px 48px -28px rgba(0, 0, 0, 0.95);
+  --fw-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --fw-glass-bg: rgba(12, 14, 19, 0.84);
+  --fw-shelf-bg: rgba(8, 9, 12, 0.96);
+  --fw-glass-blur: blur(22px) saturate(150%);
+
+  /* ---- motion ---- */
+  --fw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fw-d-1: 120ms;
+  --fw-d-2: 180ms;
+  --fw-d-3: 260ms;
+  --fw-d-4: 380ms;
+
+  /* ---- layers ---- */
+  --fw-z-shelf: 40;
+  --fw-z-sheet: 60;
+  --fw-z-toast: 70;
+  --fw-shelf-h: 86px;
+
+  color-scheme: dark;
+}
+
+/* ---- light: a real theme, not an inversion ---- */
+[data-theme='light'] {
+  --fw-bg-0: #f4efe8;
+  --fw-bg-1: #f7f2ec;
+  --fw-bg-2: #fbf7f3;
+  --fw-bg-3: #ffffff;
+
+  --fw-txt: #1b1714;
+  --fw-txt-72: rgba(27, 23, 20, 0.72);
+  --fw-txt-52: rgba(27, 23, 20, 0.52);
+  --fw-txt-34: rgba(27, 23, 20, 0.34);
+
+  --fw-gold: #a8741f;
+  --fw-gold-2: #96661a;
+  --fw-gold-3: #7d5415;
+  --fw-gold-4: #c58c2c;
+  --fw-ink-on-gold: #fff8ec;
+  --fw-gold-6: rgba(168, 116, 31, 0.07);
+  --fw-gold-12: rgba(168, 116, 31, 0.13);
+  --fw-gold-22: rgba(168, 116, 31, 0.22);
+  --fw-gold-38: rgba(168, 116, 31, 0.34);
+
+  --fw-green: #1f8f66;
+  --fw-red: #b4341b;
+  --fw-blue: #2c62c4;
+  --fw-green-soft: rgba(31, 143, 102, 0.12);
+  --fw-red-soft: rgba(180, 52, 27, 0.1);
+  --fw-blue-soft: rgba(44, 98, 196, 0.1);
+
+  --fw-stroke: rgba(27, 23, 20, 0.1);
+  --fw-stroke-soft: rgba(27, 23, 20, 0.07);
+  --fw-stroke-strong: rgba(27, 23, 20, 0.16);
+  --fw-fill-1: rgba(27, 23, 20, 0.035);
+  --fw-fill-2: rgba(27, 23, 20, 0.06);
+  --fw-fill-3: rgba(27, 23, 20, 0.1);
+
+  --fw-shadow-card: 0 22px 40px -30px rgba(52, 38, 20, 0.55);
+  --fw-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --fw-glass-bg: rgba(251, 247, 243, 0.84);
+  --fw-shelf-bg: rgba(251, 247, 243, 0.97);
+
+  color-scheme: light;
+}
+
+/* theme change cross-fades the tokens */
+html.fw-theming,
+html.fw-theming body {
+  transition: background-color 250ms var(--fw-ease), color 250ms var(--fw-ease);
+}

@@ -1,0 +1,91 @@
+/* Command palette */
+
+.fw-palette {
+  position: fixed;
+  inset-inline: 0;
+  top: 8dvh;
+  z-index: var(--fw-z-sheet);
+  max-width: 560px;
+  margin-inline: auto;
+  max-height: 76dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fw-bg-1);
+  border: 1px solid var(--fw-stroke-strong);
+  border-radius: 24px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), var(--fw-highlight);
+  overflow: hidden;
+  animation: fw-rise var(--fw-d-3) var(--fw-ease) both;
+  margin-inline: 12px;
+}
+
+.fw-palette__input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--fw-stroke-soft);
+  color: var(--fw-txt-34);
+}
+
+.fw-palette__input input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: var(--fw-body);
+  color: var(--fw-txt);
+}
+
+.fw-palette__esc {
+  font-size: 9.5px;
+  border: 1px solid var(--fw-stroke);
+  border-radius: 6px;
+  padding: 1px 5px;
+  color: var(--fw-txt-34);
+}
+
+.fw-palette__list {
+  overflow-y: auto;
+  padding: 6px 6px 10px;
+}
+
+.fw-palette__group {
+  font-size: 9.5px;
+  font-weight: var(--fw-w-600);
+  color: var(--fw-txt-34);
+  padding: 10px 12px 4px;
+}
+
+.fw-palette__hit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 14px;
+  text-align: start;
+}
+
+.fw-palette__hit.is-on {
+  background: var(--fw-gold-12);
+}
+
+.fw-palette__title {
+  font-size: var(--fw-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fw-palette__hit.is-on .fw-palette__title {
+  color: var(--fw-gold);
+}
+
+.fw-palette__meta {
+  font-size: var(--fw-micro);
+  color: var(--fw-txt-34);
+  flex: none;
+}

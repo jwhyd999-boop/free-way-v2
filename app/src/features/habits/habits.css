@@ -1,0 +1,60 @@
+/* Habits */
+
+.fw-habit .fw-row-between {
+  align-items: flex-start;
+}
+
+.fw-check--lg {
+  width: 40px;
+  height: 40px;
+  border-width: 1.6px;
+}
+
+.fw-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.fw-week__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0 7px;
+  border-radius: 14px;
+  background: var(--fw-fill-1);
+  border: 1px solid var(--fw-stroke-soft);
+  color: var(--fw-txt-52);
+  transition: background-color var(--fw-d-2) var(--fw-ease), color var(--fw-d-2) var(--fw-ease);
+}
+
+.fw-week__day.is-done {
+  background: var(--fw-gold-12);
+  border-color: var(--fw-gold-22);
+  color: var(--fw-gold);
+}
+
+.fw-week__day.is-today {
+  border-color: var(--fw-gold-38);
+  box-shadow: 0 0 14px var(--fw-gold-12);
+}
+
+.fw-week__day.is-off {
+  opacity: 0.32;
+}
+
+.fw-week__day:disabled {
+  cursor: default;
+}
+
+.fw-week__dow {
+  font-size: 9.5px;
+  font-weight: var(--fw-w-600);
+}
+
+.fw-week__num {
+  font-size: var(--fw-meta);
+  font-weight: var(--fw-w-600);
+}

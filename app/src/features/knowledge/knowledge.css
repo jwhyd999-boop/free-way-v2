@@ -1,0 +1,135 @@
+/* Knowledge (notes) */
+
+.fw-note {
+  padding: 0;
+}
+
+.fw-note__main {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 14px 16px;
+}
+
+.fw-note__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fw-body);
+  font-weight: var(--fw-w-600);
+}
+
+.fw-note__pin {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--fw-gold);
+  box-shadow: 0 0 10px var(--fw-gold-38);
+  flex: none;
+}
+
+.fw-note__excerpt {
+  margin-top: 4px;
+  font-size: var(--fw-meta);
+  color: var(--fw-txt-52);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.fw-note-title-input {
+  width: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  font-family: var(--fw-font);
+  font-size: var(--fw-title);
+  font-weight: var(--fw-w-700);
+  letter-spacing: var(--fw-tr-title);
+  color: var(--fw-txt);
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--fw-stroke-soft);
+  margin-bottom: 14px;
+}
+
+.fw-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fw-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 2px 4px;
+}
+
+.fw-block:focus-within {
+  background: var(--fw-fill-1);
+}
+
+.fw-block__text {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  font-family: var(--fw-font);
+  color: var(--fw-txt);
+  font-size: var(--fw-body);
+  line-height: 1.7;
+  padding: 4px 0;
+}
+
+.fw-block__text.is-done {
+  text-decoration: line-through;
+  color: var(--fw-txt-34);
+}
+
+.fw-block--h1 .fw-block__text {
+  font-size: 24px;
+  font-weight: var(--fw-w-700);
+  letter-spacing: -0.6px;
+  line-height: 1.35;
+}
+
+.fw-block--h2 .fw-block__text {
+  font-size: 19px;
+  font-weight: var(--fw-w-600);
+  letter-spacing: -0.3px;
+}
+
+.fw-block--quote .fw-block__text {
+  color: var(--fw-txt-72);
+  border-inline-start: 2px solid var(--fw-gold-38);
+  padding-inline-start: 12px;
+  font-style: normal;
+}
+
+.fw-block__bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--fw-gold);
+  margin-top: 13px;
+  flex: none;
+}
+
+.fw-block .fw-check {
+  margin-top: 8px;
+}
+
+.fw-block-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 6px;
+  color: var(--fw-txt-34);
+  font-size: var(--fw-micro);
+}

@@ -1,0 +1,276 @@
+/* Money */
+
+.fw-acc-row {
+  display: flex;
+  gap: var(--fw-s2);
+  padding-block: 2px;
+}
+
+.fw-acc {
+  flex: none;
+  min-width: 132px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--fw-r-stat);
+  background: var(--fw-bg-2);
+  border: 1px solid var(--fw-stroke);
+  text-align: start;
+  box-shadow: var(--fw-highlight);
+}
+
+.fw-acc--add {
+  align-items: center;
+  justify-content: center;
+  color: var(--fw-gold);
+  border-style: dashed;
+  background: transparent;
+  min-width: 108px;
+}
+
+.fw-acc__kind {
+  font-size: var(--fw-tiny);
+  color: var(--fw-txt-34);
+  font-weight: var(--fw-w-600);
+}
+
+.fw-acc__name {
+  font-size: var(--fw-meta);
+  font-weight: var(--fw-w-600);
+}
+
+.fw-acc__bal {
+  font-size: var(--fw-lead);
+  font-weight: var(--fw-w-700);
+  letter-spacing: -0.4px;
+}
+
+/* donut */
+.fw-donut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 16px var(--fw-gold-12));
+}
+
+.fw-donut__label {
+  position: absolute;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.fw-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.fw-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fw-meta);
+}
+
+.fw-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--fw-gold);
+  flex: none;
+}
+
+.fw-legend__dot[data-i='1'] {
+  background: var(--fw-gold-2);
+}
+.fw-legend__dot[data-i='2'] {
+  background: var(--fw-gold-3);
+}
+.fw-legend__dot[data-i='3'] {
+  background: var(--fw-blue);
+}
+
+.fw-legend__name {
+  flex: 1;
+  color: var(--fw-txt-72);
+}
+
+.fw-legend__val {
+  font-weight: var(--fw-w-600);
+}
+
+.fw-legend__share {
+  width: 38px;
+  text-align: end;
+  color: var(--fw-txt-34);
+  font-size: var(--fw-micro);
+}
+
+/* budgets */
+.fw-budget + .fw-budget {
+  margin-top: 14px;
+}
+
+.fw-budget {
+  font-size: var(--fw-meta);
+}
+
+.fw-budget__bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--fw-fill-2);
+  margin-top: 7px;
+  overflow: hidden;
+}
+
+.fw-budget__fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--fw-gold-3), var(--fw-gold));
+}
+
+.fw-budget__fill.is-over {
+  background: linear-gradient(90deg, var(--fw-red), #ff6a52);
+}
+
+.fw-linkrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: var(--fw-s4);
+  padding: 14px 16px;
+  border-radius: var(--fw-r-card);
+  border: 1px dashed var(--fw-stroke);
+  color: var(--fw-gold);
+  font-size: var(--fw-meta);
+  font-weight: var(--fw-w-600);
+}
+
+/* day groups and movements */
+.fw-day-group + .fw-day-group {
+  margin-top: var(--fw-s4);
+}
+
+.fw-day-group__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fw-micro);
+  color: var(--fw-txt-34);
+  padding: 0 4px 8px;
+}
+
+.fw-txn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--fw-bg-2);
+  border: 1px solid var(--fw-stroke);
+  border-radius: var(--fw-r-card);
+  box-shadow: var(--fw-highlight);
+}
+
+.fw-txn__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: var(--fw-red-soft);
+  color: var(--fw-red);
+  flex: none;
+}
+
+.fw-txn__icon.is-in {
+  background: var(--fw-green-soft);
+  color: var(--fw-green);
+}
+
+.fw-txn__icon.is-move {
+  background: var(--fw-blue-soft);
+  color: var(--fw-blue);
+}
+
+.fw-txn__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fw-txn__title {
+  font-size: var(--fw-body);
+  font-weight: var(--fw-w-600);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fw-txn__meta {
+  font-size: var(--fw-micro);
+  color: var(--fw-txt-34);
+  margin-top: 2px;
+}
+
+.fw-txn__amount {
+  direction: ltr;
+  font-size: var(--fw-body);
+  font-weight: var(--fw-w-700);
+  letter-spacing: -0.2px;
+}
+
+.fw-txn__amount.is-in {
+  color: var(--fw-green);
+}
+
+/* the entry pad */
+.fw-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 0 10px;
+}
+
+.fw-amount__cur {
+  font-size: var(--fw-meta);
+  color: var(--fw-txt-34);
+}
+
+.fw-amount__num {
+  font-size: 44px;
+  font-weight: var(--fw-w-700);
+  letter-spacing: -1.6px;
+  line-height: 1;
+}
+
+.fw-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.fw-key {
+  height: 52px;
+  border-radius: 16px;
+  background: var(--fw-fill-1);
+  border: 1px solid var(--fw-stroke-soft);
+  font-size: 20px;
+  font-weight: var(--fw-w-600);
+  color: var(--fw-txt);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--fw-d-1) var(--fw-ease), transform var(--fw-d-1) var(--fw-ease);
+}
+
+.fw-key:active {
+  transform: scale(0.96);
+  background: var(--fw-fill-2);
+}
+
+.fw-chips--wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
