@@ -1,0 +1,12 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch()
+const p = await b.newPage({ viewport: { width: 512, height: 512 }, deviceScaleFactor: 1 })
+await p.goto('file:///workspace/free-way-v2/scripts/icon.html')
+await p.waitForTimeout(300)
+await p.screenshot({ path: '/workspace/free-way-v2/public/icon-512.png' })
+await p.setViewportSize({ width: 512, height: 512 })
+await p.evaluate(() => { document.querySelector('.wrap').style.transform = 'scale(0.375)'; document.querySelector('.wrap').style.transformOrigin = 'top left' })
+await p.waitForTimeout(200)
+await p.screenshot({ path: '/workspace/free-way-v2/public/icon-192.png', clip: { x: 0, y: 0, width: 192, height: 192 } })
+await b.close()
+console.log('icons written')

@@ -1,0 +1,43 @@
+name: unpack-source
+
+# The source tree arrives in this repo as source.zip (the web upload cannot carry
+# folders). This job unpacks it into app/ so the code is browsable, and commits
+# the result. It runs on demand and whenever source.zip changes.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'source.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack source.zip into app/
+        run: |
+          rm -rf app
+          mkdir -p app
+          unzip -o source.zip -d app
+          if [ -d app/free-way-v2 ]; then
+            shopt -s dotglob
+            mv app/free-way-v2/* app/
+            rmdir app/free-way-v2
+          fi
+
+      - name: Commit the tree
+        run: |
+          git config user.name "free-way-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A app
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "source: unpack source.zip into app/"
+            git push
+          fi
